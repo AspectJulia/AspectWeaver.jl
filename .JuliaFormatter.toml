@@ -1,0 +1,13 @@
+# Keep this configuration aligned with scripts/format_julia.jl.
+indent = 4
+margin = 92
+normalize_line_endings = "unix"
+whitespace_typedefs = true
+format_docstrings = false
+annotate_untyped_fields_with_any = false
+enforce_triplequoted_docstrings = false
+surround_whereop_typeparameters = false
+trailing_comma = false
+transform_syntax_in_macros = false
+max_iterations = 10
+# Some nested control-flow layouts need a second pass to reach a fixed point.

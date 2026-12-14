@@ -1,21 +1,22 @@
-name = "AspectJulia"
+name = "AspectWeaver"
 uuid = "4c5d64b4-5fbe-4cea-bc7e-84f69808492d"
 authors = ["Osamu Ishimura <oishimura@is.s.u-tokyo.ac.jp> and contributors"]
-version = "0.1.0-DEV"
+version = "1.1.0"
 
 [deps]
-Dates = "ade2ca70-3891-5945-98fb-dc099432e06a"
 EzXML = "8f5d6c58-4d21-5cfd-889c-e3ad7ee6a615"
 Logging = "56ddb016-857b-54e1-b83d-db4d58db5568"
 
 [compat]
-Dates = "1.11.0"
 EzXML = "1.2.0"
-Logging = "1.11.0"
-julia = "1.6"
+Logging = "1"
+julia = "1.10"
 
 [extras]
+REPL = "3fa0cd96-eef1-5676-8a61-b3b8758bbffb"
+SHA = "ea8e919c-243c-51af-8825-aaa63cd721ce"
+Statistics = "10745b16-79ce-11e8-11f9-7d13ad32a3b2"
 Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
 
 [targets]
-test = ["Test"]
+test = ["REPL", "SHA", "Statistics", "Test"]

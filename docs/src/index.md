@@ -1,14 +1,4 @@
-```@meta
-CurrentModule = AspectJulia
-```
+# AspectWeaver.jl
 
-# AspectJulia
-
-Documentation for [AspectJulia](https://github.com/hrontan/AspectJulia.jl).
-
-```@index
-```
-
-```@autodocs
-Modules = [AspectJulia]
-```
+- [English](en/index.md)
+- [日本語](ja/index.md)

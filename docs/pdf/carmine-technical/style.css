@@ -1,0 +1,382 @@
+/* pfpdf common.css — adapted and inlined. Copyright (c) 2026 pfnet-research, MIT. See LICENSE. */
+:root {
+  --pfpdf-font-sans: "Noto Sans JP", "Noto Sans CJK JP", "Noto Sans", "Noto Sans Arabic", "Noto Sans Armenian", "Noto Sans Bengali", "Noto Sans Ethiopic", "Noto Sans Georgian", "Noto Sans Gujarati", "Noto Sans Gurmukhi", "Noto Sans Hebrew", "Noto Sans Kannada", "Noto Sans Khmer", "Noto Sans KR", "Noto Sans Lao", "Noto Sans Malayalam", "Noto Sans Myanmar", "Noto Sans Sinhala", "Noto Sans Tamil", "Noto Sans Telugu", "Noto Sans Thai", "Noto Sans Symbols 2", "Noto Emoji", sans-serif;
+  --pfpdf-font-serif: "Noto Serif JP", "Noto Serif CJK JP", "Noto Serif", serif;
+  --pfpdf-font-mono: "Noto Sans Mono", "Noto Sans Mono CJK JP", "Noto Sans JP", "Noto Sans CJK JP", monospace;
+  --pfpdf-font-body: var(--pfpdf-font-sans);
+  --pfpdf-font-heading: "Noto Sans JP", "Noto Sans CJK JP", "Noto Sans", sans-serif;
+  --pfpdf-font-code: "Noto Sans Mono", "Noto Sans Mono CJK JP", "Noto Sans JP", "Noto Sans CJK JP", monospace;
+  --pfpdf-task-accent: var(--technical-color-accent-dark);
+  --pfpdf-task-indent: 1.25em;
+  --pfpdf-toc-indent-step: 1.4em;
+}
+html { font-family: var(--pfpdf-font-sans); }
+body { margin: 0; }
+:where([lang]) { text-autospace: no-autospace; }
+:where([lang]:lang(ja)) { text-autospace: normal; }
+:where(pre, code, kbd, samp, textarea, svg, math, .pfpdf-math-src, .pfpdf-math-inline, .pfpdf-math-display),
+:where(pre, code, kbd, samp, textarea, svg, math, .pfpdf-math-src, .pfpdf-math-inline, .pfpdf-math-display) * { text-autospace: no-autospace; }
+.pfpdf-page-footnote { font-size: 0.85em; line-height: 1.45; text-align: start; }
+.pfpdf-page-footnote p { margin-block: 0.25em; text-align: inherit; }
+.pfpdf-page-footnote-number { font-variant-numeric: tabular-nums; }
+.pfpdf-authors { min-width: 0; max-width: 100%; overflow-wrap: anywhere; text-align: inherit; }
+a { overflow-wrap: anywhere; }
+p, li, dd { text-align: start; }
+h1, h2, h3, h4, h5, h6 { overflow-wrap: anywhere; }
+code, pre, kbd, samp { font-family: var(--pfpdf-font-code); }
+pre { border-radius: 0; overflow-wrap: anywhere; text-align: start; white-space: pre-wrap; }
+pre > code { background: transparent; color: inherit; display: block; overflow-wrap: anywhere; padding: 0; word-break: normal; }
+pre code.hljs { background: transparent; padding: 0; }
+pre code.hljs .hljs-emphasis { font-style: normal; }
+:not(pre) > code { box-decoration-break: clone; -webkit-box-decoration-break: clone; letter-spacing: normal; overflow-wrap: anywhere; word-break: break-word; word-spacing: normal; }
+blockquote > :first-child { margin-top: 0; }
+blockquote > :last-child { margin-bottom: 0; }
+table { border-collapse: collapse; width: 100%; }
+thead { display: table-header-group; }
+tr { break-inside: avoid; }
+th, td { overflow-wrap: anywhere; letter-spacing: normal; text-align: start; vertical-align: top; word-break: normal; word-spacing: normal; }
+th[align="left"], td[align="left"] { text-align: left; }
+th[align="center"], td[align="center"] { text-align: center; }
+th[align="right"], td[align="right"] { text-align: right; }
+.pfpdf-table-cell-compact { white-space: nowrap; }
+.pfpdf-table-cell-min-4 { min-width: 4em; }
+.pfpdf-citation { white-space: nowrap; }
+.pfpdf-citation-link, .pfpdf-bibliography-backlink { color: inherit; text-decoration: none; }
+.pfpdf-bibliography { margin-block: 1em 0; }
+.pfpdf-bibliography-entry { display: grid; gap: 0 0.5em; grid-template-columns: 2.5em minmax(0, 1fr); margin-block: 0.45em; overflow-wrap: anywhere; }
+.pfpdf-bibliography-entry .csl-left-margin { font-variant-numeric: tabular-nums; grid-column: 1; text-align: end; }
+.pfpdf-bibliography-entry .csl-right-inline { grid-column: 2; min-width: 0; }
+.pfpdf-bibliography-backlinks { font-size: 0.8em; grid-column: 2; opacity: 0.72; }
+.pfpdf-bibliography-backlink + .pfpdf-bibliography-backlink { margin-inline-start: 0.35em; }
+img { max-width: 100%; height: auto; }
+.pfpdf-math-display { break-inside: avoid; text-align: center; }
+.pfpdf-math-display mjx-container, .pfpdf-math-display svg { display: block; }
+.pfpdf-math-display svg { height: auto; margin-inline: auto; vertical-align: middle !important; }
+.pfpdf-math-display svg, .pfpdf-math-inline svg { max-width: 100%; }
+li.task-list-item { list-style: none; }
+ul.contains-task-list { break-inside: auto; padding-inline-start: var(--pfpdf-task-indent); }
+li.task-list-item > input[type="checkbox"], li.task-list-item > p > input[type="checkbox"] { appearance: none; background: #fff; border: 1pt solid var(--pfpdf-task-accent); border-radius: 0; color: var(--pfpdf-task-accent); display: inline-grid; height: 0.95em; margin: 0 0.4em 0 0; opacity: 1; place-content: center; vertical-align: -0.12em; width: 0.95em; }
+li.task-list-item > input[type="checkbox"]:checked, li.task-list-item > p > input[type="checkbox"]:checked { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 10'%3E%3Cpath d='M1 5l3 3 7-7' fill='none' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E"); background-position: center; background-repeat: no-repeat; background-size: 80% 80%; }
+kbd { border-bottom-width: 1.5pt; display: inline-block; font-size: 0.85em; line-height: 1.25; white-space: nowrap; }
+details > summary { font-weight: 700; }
+.pfpdf-toc-list, .pfpdf-toc ol { list-style: none; margin: 0; padding: 0; }
+.pfpdf-toc li { break-inside: avoid; }
+.pfpdf-toc a { text-decoration: none; }
+.pfpdf-toc a::after { content: leader(".") target-counter(attr(href url), page); font-variant-numeric: tabular-nums; }
+.pfpdf-toc-depth-1 { font-weight: 700; }
+.pfpdf-toc-depth-2 { padding-inline-start: var(--pfpdf-toc-indent-step); }
+.pfpdf-toc-depth-3 { padding-inline-start: calc(var(--pfpdf-toc-indent-step) * 2); }
+.pfpdf-toc-depth-4 { padding-inline-start: calc(var(--pfpdf-toc-indent-step) * 3); }
+.pfpdf-toc-depth-5 { padding-inline-start: calc(var(--pfpdf-toc-indent-step) * 4); }
+.pfpdf-toc-depth-6 { padding-inline-start: calc(var(--pfpdf-toc-indent-step) * 5); }
+
+/* pfpdf technical/theme.css & technical/style.css — Swiss Neutral + Surgical Carmine. */
+:root {
+  --technical-color-text: #16181d;
+  --technical-color-muted: #5a616c;
+  --technical-color-accent: #d50046;
+  --technical-color-accent-dark: #a60037;
+  --technical-color-rule: #cfd4dc;
+  --technical-color-rule-strong: #aeb5bf;
+  --technical-color-panel: #f5f6f8;
+  --technical-color-code: #f5f6f8;
+  --technical-color-inline-code: #eceef2;
+  --technical-color-th-bg: #eef0f3;
+  --technical-color-th-text: #16181d;
+  --technical-color-row-alt: #f9fafb;
+  --technical-color-warning: #9a5b00;
+  --technical-color-danger: #a60037;
+  --technical-code-keyword: #a60037;
+  --technical-code-string: #1d4f7a;
+  --technical-code-constant: #3b4a63;
+  --technical-code-comment: #6b7280;
+  --pfpdf-task-accent: var(--technical-color-accent-dark);
+}
+
+html {
+  color: var(--technical-color-text);
+  font-size: 9.5pt;
+  line-height: 1.55;
+}
+
+body {
+  background: white;
+}
+
+.technical-cover {
+  break-after: page;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: 4mm minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  column-gap: 12mm;
+  min-height: 297mm;
+  padding: 18mm 14mm 16mm 9mm;
+}
+
+.technical-cover-rule {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  background: var(--technical-color-accent);
+}
+
+.technical-cover-logo {
+  display: block;
+  grid-column: 2;
+  justify-self: end;
+  max-height: 16mm;
+  max-width: 55mm;
+  margin-bottom: 26mm;
+}
+
+.technical-cover-content {
+  align-self: center;
+  grid-column: 2;
+  grid-row: 2;
+  max-width: 150mm;
+  width: 100%;
+}
+
+.technical-cover-series {
+  color: var(--technical-color-accent);
+  font-family: var(--pfpdf-font-code);
+  font-size: 9pt;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  margin: 0 0 5mm;
+  string-set: pfpdf-series content();
+}
+
+.technical-cover-title {
+  color: var(--technical-color-text);
+  border: 0;
+  font-size: 27pt;
+  line-height: 1.25;
+  margin: 0;
+  padding: 0;
+  overflow-wrap: anywhere;
+  string-set: pfpdf-title content();
+}
+
+.technical-cover-subtitle {
+  color: var(--technical-color-muted);
+  font-size: 13pt;
+  line-height: 1.45;
+  margin: 3.5mm 0 0;
+  overflow-wrap: anywhere;
+}
+
+.technical-cover-confidential {
+  border: 1pt solid var(--technical-color-danger);
+  color: var(--technical-color-danger);
+  display: inline-block;
+  font-family: var(--pfpdf-font-code);
+  font-size: 8.5pt;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  margin: 7mm 0 0;
+  padding: 0.25em 0.75em;
+  string-set: pfpdf-confidential content();
+  text-transform: uppercase;
+}
+
+.technical-cover-metadata {
+  border-top: 0.75pt solid var(--technical-color-rule);
+  margin: 15mm 0 0;
+  padding-top: 4mm;
+}
+
+.technical-cover-metadata:empty { display: none; }
+
+.technical-cover-metadata p {
+  color: var(--technical-color-muted);
+  margin: 0.3em 0;
+}
+
+.technical-cover :is(p, h1):empty { display: none; }
+
+.technical-toc-container { break-after: page; }
+.technical-toc-container:empty { display: none; }
+
+.pfpdf-toc-title {
+  border: 0;
+  color: var(--technical-color-text);
+  font-size: 16pt;
+  line-height: 1.3;
+  margin: 0 0 0.8em;
+  padding: 0 0 0.22em;
+  border-bottom: 1.5pt solid var(--technical-color-accent);
+}
+
+.pfpdf-toc li {
+  margin: 0.42em 0;
+}
+
+.pfpdf-toc a {
+  color: var(--technical-color-text);
+}
+
+.pfpdf-toc a::after {
+  color: var(--technical-color-muted);
+  font-family: var(--pfpdf-font-code);
+  font-size: 0.9em;
+}
+
+.pfpdf-toc-depth-1 { margin-top: 0.8em !important; }
+
+h1, h2, h3, h4, h5, h6 {
+  color: var(--technical-color-text);
+  line-height: 1.3;
+}
+
+h1 {
+  border-bottom: 1.75pt solid var(--technical-color-accent);
+  font-size: 18pt;
+  margin: 1.5em 0 0.65em;
+  padding: 0.28em 0 0.22em;
+}
+
+h2 {
+  border-bottom: 0.5pt solid var(--technical-color-rule);
+  font-size: 14pt;
+  margin: 1.35em 0 0.55em;
+  padding-bottom: 0.18em;
+}
+
+h3 { color: var(--technical-color-accent-dark); font-size: 11.5pt; margin: 1.2em 0 0.45em; }
+h4 { font-size: 10.5pt; margin: 1.1em 0 0.4em; }
+h4::before { color: var(--technical-color-accent); content: "// "; font-family: var(--pfpdf-font-code); }
+h5 { font-size: 9.8pt; margin: 1em 0 0.35em; }
+h5::before { color: var(--technical-color-accent); content: "› "; }
+h6 { color: var(--technical-color-muted); font-size: 9.3pt; margin: 1em 0 0.3em; }
+h6::before { color: var(--technical-color-accent); content: "– "; }
+
+.technical-content h1 .section-number {
+  color: var(--technical-color-accent);
+  font-family: var(--pfpdf-font-code);
+  font-variant-numeric: tabular-nums;
+}
+
+p { margin: 0.48em 0; }
+
+a {
+  color: var(--technical-color-accent-dark);
+  text-decoration-thickness: 0.06em;
+  text-underline-offset: 0.12em;
+}
+
+pre {
+  background: var(--technical-color-code);
+  border: 0.5pt solid var(--technical-color-rule);
+  border-left: 2.5pt solid var(--technical-color-accent);
+  font-size: 8.5pt;
+  line-height: 1.45;
+  margin: 0.8em 0;
+  padding: 0.7em 0.9em;
+  tab-size: 2;
+  /* A block split across pages keeps its frame and padding on both fragments. */
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+/* Syntax colors drawn from the template palette instead of the bundled GitHub theme. */
+pre code.hljs { color: var(--technical-color-text); }
+pre code.hljs :is(.hljs-keyword, .hljs-doctag, .hljs-template-tag, .hljs-type, .hljs-variable.language_, .hljs-selector-tag, .hljs-section, .hljs-name) { color: var(--technical-code-keyword); font-weight: inherit; }
+pre code.hljs :is(.hljs-string, .hljs-regexp, .hljs-meta .hljs-string, .hljs-quote) { color: var(--technical-code-string); }
+pre code.hljs :is(.hljs-number, .hljs-literal, .hljs-built_in, .hljs-symbol, .hljs-variable, .hljs-template-variable, .hljs-attr, .hljs-attribute, .hljs-property, .hljs-meta, .hljs-operator, .hljs-selector-attr, .hljs-selector-class, .hljs-selector-id, .hljs-bullet) { color: var(--technical-code-constant); }
+pre code.hljs :is(.hljs-title, .hljs-title.class_, .hljs-title.function_) { color: var(--technical-color-text); font-weight: 600; }
+pre code.hljs :is(.hljs-comment, .hljs-code, .hljs-formula) { color: var(--technical-code-comment); }
+pre code.hljs .hljs-subst { color: var(--technical-color-text); }
+pre code.hljs .hljs-addition { background: #edf6f1; color: #1e5c40; }
+pre code.hljs .hljs-deletion { background: #fbeef2; color: var(--technical-color-accent-dark); }
+
+:not(pre) > code {
+  background: var(--technical-color-inline-code);
+  border-radius: 1.5pt;
+  display: inline;
+  font-size: 0.9em;
+  padding: 0.08em 0.28em;
+}
+
+blockquote {
+  background: var(--technical-color-panel);
+  border-left: 2.5pt solid var(--technical-color-accent);
+  color: var(--technical-color-text);
+  margin: 0.8em 0;
+  padding: 0.45em 0.9em;
+}
+
+.note, .tip, .warning, .danger, .important, .security {
+  background: var(--technical-color-panel);
+  border: 0.5pt solid var(--technical-color-rule);
+  border-left: 2.5pt solid var(--technical-color-accent);
+  break-inside: avoid;
+  margin: 0.9em 0;
+  padding: 0.65em 0.9em;
+}
+
+.warning { border-left-color: var(--technical-color-warning); }
+.danger, .security { border-left-color: var(--technical-color-danger); }
+
+table {
+  font-size: 8.5pt;
+  line-height: 1.4;
+  margin: 0.9em 0;
+}
+
+th, td {
+  border: 0.5pt solid var(--technical-color-rule);
+  /* Size columns to whole words; break a word only when it cannot fit the cell. */
+  overflow-wrap: break-word;
+  font-variant-numeric: tabular-nums;
+  padding: 0.32em 0.5em;
+}
+
+/* Right-aligned columns hold values and ranges; keep each one on a single line. */
+th[align="right"], td[align="right"] { white-space: nowrap; }
+
+th {
+  background: var(--technical-color-th-bg);
+  color: var(--technical-color-th-text);
+  font-weight: 700;
+}
+
+tbody tr:nth-child(even) {
+  background: var(--technical-color-row-alt);
+}
+
+:is(td, th) code { font-size: 0.95em; overflow-wrap: break-word; word-break: normal; }
+
+ul, ol { padding-left: 1.75em; }
+li { margin: 0.18em 0; orphans: 2; widows: 2; }
+li::marker { color: var(--technical-color-muted); }
+li > ul, li > ol { margin-bottom: 0.25em; margin-top: 0.25em; }
+
+kbd {
+  background: var(--technical-color-panel);
+  border: 0.5pt solid var(--technical-color-rule-strong);
+  border-bottom-width: 1.25pt;
+  padding: 0.05em 0.3em;
+}
+
+details {
+  border: 0.5pt solid var(--technical-color-rule);
+  margin: 0.8em 0;
+  padding: 0.45em 0.75em;
+}
+
+details > summary {
+  color: var(--technical-color-accent-dark);
+  font-family: var(--pfpdf-font-code);
+}
+
+hr { border: 0; border-top: 0.5pt solid var(--technical-color-rule); margin: 1.2em 0; }
+.pfpdf-math-display { margin: 0.8em 0; }
+figure { margin: 0.8em 0; }
+figcaption, caption { color: var(--technical-color-muted); font-size: 8pt; line-height: 1.35; }
+
+.pfpdf-page-footnote { color: var(--technical-color-muted); }
+.pfpdf-page-footnote-number { color: var(--technical-color-text); }
+/* The bundled ↩ falls back to a color emoji; draw a plain arrow from the text face. */
+a.data-footnote-backref { font-size: 0; text-decoration: none; }
+a.data-footnote-backref::after { color: var(--technical-color-accent-dark); content: "↑"; font-family: var(--pfpdf-font-sans); font-size: 8pt; margin-inline-start: 0.2em; }

@@ -1,0 +1,20 @@
+name = "AspectJulia"
+uuid = "72861686-fbc0-4272-939e-272e9e85b780"
+version = "1.1.0"
+authors = ["Osamu Ishimura <oishimura@is.s.u-tokyo.ac.jp> and contributors"]
+
+[deps]
+AspectWeaver = "4c5d64b4-5fbe-4cea-bc7e-84f69808492d"
+
+[sources]
+AspectWeaver = {path = "../.."}
+
+[compat]
+AspectWeaver = "1"
+julia = "1.10"
+
+[extras]
+Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
+
+[targets]
+test = ["Test"]

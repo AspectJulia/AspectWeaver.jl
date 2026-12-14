@@ -1,0 +1,90 @@
+name: Documentation PDF
+on:
+  push:
+    tags: ['v[0-9]+.[0-9]+.[0-9]+']
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  pdf:
+    name: Standard edition PDFs (Japanese and English)
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      actions: write
+      contents: write
+    env:
+      PLAYWRIGHT_VERSION: "1.62.1"
+      PDF_TOOLS: ${{ github.workspace }}/../pdf-tools
+    steps:
+      - uses: actions/checkout@v7
+      - uses: julia-actions/setup-julia@v3
+        with:
+          version: "1"
+      - uses: julia-actions/cache@v3
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+      - name: Install the documentation environment
+        run: julia --startup-file=no --project=docs -e 'using Pkg; Pkg.develop(PackageSpec(path=pwd())); Pkg.instantiate()'
+      # The builder extracts Documenter pages with Playwright; pfpdf itself is run
+      # through npx by the builder and downloads its own Chromium.
+      - name: Install Playwright and Chromium
+        run: |
+          mkdir -p "$PDF_TOOLS"
+          npm install --prefix "$PDF_TOOLS" "playwright@$PLAYWRIGHT_VERSION"
+          npx --prefix "$PDF_TOOLS" playwright install --with-deps chromium
+          echo "PDF_CHROMIUM=$(node -e "console.log(require('$PDF_TOOLS/node_modules/playwright').chromium.executablePath())")" >> "$GITHUB_ENV"
+      # Ubuntu 24.04 runners restrict unprivileged user namespaces, which the
+      # Chromium sandbox used by pfpdf needs.
+      - name: Allow the Chromium sandbox
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      # The Japanese edition is built from the canonical `docs/src/ja` pages; the English
+      # edition from their translations in `docs/src/en`.
+      - name: Build the PDFs
+        run: |
+          for language in ja en; do
+            python -B -X utf8 scripts/build_documentation_pdf.py \
+              --language "$language" \
+              --work-dir "$RUNNER_TEMP/pdf-work/$language" \
+              --output "$RUNNER_TEMP/pdf/AspectWeaver-documentation$([ "$language" = ja ] && echo .jp).pdf" \
+              --node-modules "$PDF_TOOLS/node_modules" \
+              --chromium "$PDF_CHROMIUM"
+            cp "$RUNNER_TEMP/pdf-work/$language/build-manifest.json" "$RUNNER_TEMP/pdf/build-manifest.$language.json"
+          done
+      - name: Show build logs
+        if: failure()
+        run: |
+          for log in "$RUNNER_TEMP"/pdf-work/*/*.log; do
+            [ -f "$log" ] && { echo "::group::$log"; cat "$log"; echo "::endgroup::"; }
+          done
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: pdf-work
+          path: ${{ runner.temp }}/pdf-work
+          if-no-files-found: ignore
+      - uses: actions/upload-artifact@v7
+        with:
+          name: AspectWeaver-documentation
+          path: ${{ runner.temp }}/pdf
+          if-no-files-found: error
+      # A v* tag gets a GitHub Release of the same name with both PDFs attached;
+      # a rerun replaces the attached files.
+      - name: Attach the PDFs to the release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" "$RUNNER_TEMP"/pdf/*.pdf --repo "$GITHUB_REPOSITORY" --clobber
+          else
+            # --notes-from-tag cannot be combined with --repo; read the annotation here,
+            # after fetching the annotated tag object that the shallow checkout may lack.
+            git fetch --force --depth=1 origin "refs/tags/$GITHUB_REF_NAME:refs/tags/$GITHUB_REF_NAME"
+            notes=$(git tag --list --format='%(contents)' "$GITHUB_REF_NAME")
+            gh release create "$GITHUB_REF_NAME" "$RUNNER_TEMP"/pdf/*.pdf --repo "$GITHUB_REPOSITORY" --title "AspectWeaver.jl ${GITHUB_REF_NAME#v}" --notes "$notes" --verify-tag
+          fi

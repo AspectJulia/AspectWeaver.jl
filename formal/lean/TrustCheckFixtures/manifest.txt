@@ -1,0 +1,19 @@
+# Expectations of the trustcheck fixtures, read by `lake exe trustcheck --fixtures TrustCheckFixtures`.
+# One line per fixture: <file> <violation count> <line number of each violation, in order>
+# Every .lean file in this directory must be listed. The fixtures are not part of the AspectWeaver library.
+A_raw_string_quote.lean 0
+B_char_quote_then_sorry.lean 1 2
+C_correct_theorem.lean 0
+D_sorry_in_string_and_comment.lean 0
+E_theorem_with_sorry.lean 1 1
+F_char_then_correct_theorem.lean 0
+G_raw_string_multi_hash.lean 1 3
+H_escaped_char_literals.lean 1 7
+I_trailing_apostrophe.lean 2 1 3
+K_nested_block_comment.lean 1 2
+L_string_escapes.lean 1 2
+M_raw_string_no_hash.lean 1 2
+N_unicode_identifier_prime.lean 1 2
+O_theorem_with_admit.lean 1 1
+P_admit_in_literals_and_comments.lean 0
+Q_string_gap_line_number.lean 1 3

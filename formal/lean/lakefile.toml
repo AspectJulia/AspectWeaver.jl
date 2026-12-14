@@ -1,0 +1,12 @@
+name = "AspectWeaver"
+version = "0.1.0"
+defaultTargets = ["AspectWeaver"]
+
+[[lean_lib]]
+name = "AspectWeaver"
+# Build the audit after its import of the public library root.
+globs = ["AspectWeaver", "AspectWeaver.Audit"]
+
+[[lean_exe]]
+name = "trustcheck"
+root = "TrustCheck"

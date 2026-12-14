@@ -3,4 +3,12 @@
 *.jl.mem
 /Manifest.toml
 /docs/Manifest.toml
+/lib/AspectJulia/Manifest.toml
 /docs/build/
+/output/pdf/
+/.tmp/
+/.sample/
+/.serena/
+/.impeccable/hook.cache.json
+__pycache__/
+formal/lean/.lake/

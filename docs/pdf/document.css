@@ -1,0 +1,37 @@
+/* Project selectors follow the canonical shared stylesheet. */
+@font-face { font-family: "BIZ UDGothic"; src: local("BIZ UDGothic"); font-weight: 400; }
+@font-face { font-family: "BIZ UDGothic"; src: local("BIZ UDGothic Bold"); font-weight: 700; }
+@font-face { font-family: "Cascadia Mono"; src: local("Cascadia Mono"); }
+body { font-family: "BIZ UDGothic", sans-serif; }
+body > article { break-before: page; margin-top: 0; }
+body > article h1 { font-size: 22.5pt; }
+.docstring { margin: 4mm 0; }
+.docstring > header { font-size: 10.5pt; font-weight: 700; break-after: avoid; }
+.docstring .docstring-binding { overflow-wrap: anywhere; }
+pre, code { font-family: "Cascadia Mono", "BIZ UDGothic", monospace; }
+pre code { white-space: pre; tab-size: 4; }
+/* Only measured overflowing blocks receive this class. Preserve every source
+   character and hard newline while allowing readable PDF line wrapping. */
+pre.pdf-softwrap, pre.pdf-softwrap code {
+  white-space: break-spaces;
+  overflow-wrap: anywhere;
+}
+td code, th code { overflow-wrap: anywhere; word-break: break-word; }
+thead { break-inside: avoid; }
+.toc { break-before: page; }
+.toc li { margin: 2mm 0; }
+/* Keep the two judgement-only matrices easy to scan in monochrome. */
+article[data-source="docs/aop-comparison.md"] > table:nth-of-type(-n+2) {
+  break-inside: avoid;
+}
+article[data-source="docs/aop-comparison.md"] > table:nth-of-type(-n+2) :is(th, td) {
+  text-align: center;
+}
+article[data-source="docs/aop-comparison.md"] > table:nth-of-type(-n+2) :is(th, td):first-child {
+  text-align: left;
+}
+article[data-source="docs/aop-comparison.md"] > table:nth-of-type(-n+2) td:not(:first-child) {
+  font-family: "BIZ UDGothic", sans-serif;
+  font-size: 12pt;
+  font-weight: 700;
+}

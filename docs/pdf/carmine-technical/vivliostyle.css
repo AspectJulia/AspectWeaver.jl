@@ -1,0 +1,137 @@
+/* pfpdf common-vivliostyle.css and technical/vivliostyle.css — Swiss Hairline Carmine. */
+@page { font-family: "Noto Sans JP", "Noto Sans CJK JP", "Noto Sans", sans-serif; }
+section.pfpdf-source-file { break-inside: auto; }
+.pfpdf-page-footnote { break-inside: auto; footnote-policy: auto; }
+.pfpdf-page-footnote pre { orphans: 2; widows: 2; }
+[data-pfpdf-page-break] + h1 { margin-top: 0; }
+h1, h2, h3, h4, h5, h6 { break-after: avoid; }
+h1 + *, h2 + *, h3 + *, h4 + *, h5 + *, h6 + * { break-before: avoid; }
+p, li { orphans: 2; widows: 2; }
+pre { break-inside: auto; overflow: visible; orphans: 3; widows: 3; }
+pre code.hljs { display: inline; }
+caption, figcaption, summary, thead { break-after: avoid; }
+figure { break-inside: avoid; }
+.pfpdf-bibliography-entry { break-inside: auto; orphans: 2; widows: 2; }
+.pfpdf-bibliography-entry .csl-left-margin { break-after: avoid; }
+li > ul, li > ol { break-before: avoid; }
+
+@counter-style pfpdf-three-digit {
+  system: numeric;
+  symbols: "0" "1" "2" "3" "4" "5" "6" "7" "8" "9";
+  pad: 3 "0";
+}
+
+@page {
+  margin: 23mm 16mm 21mm;
+
+  /* Footnote separator in the same hairline system as the header and footer. */
+  @footnote {
+    border-top: 0.5pt solid #cfd4dc;
+    margin-top: 3mm;
+    padding-top: 1.5mm;
+  }
+
+  /* Header and footer boxes fill the page margins. Each draws its hairline as a 4mm background strip whose
+     edge line sits 5mm (header) or 4mm (footer) from the text block. The carmine corner brackets use the same
+     strip size and position, so they cover the hairline exactly and turn toward the text block inside that
+     gap. A border would paint over them. */
+  @top-left {
+    color: #5a616c;
+    content: env(pub-title);
+    font-size: 7.5pt;
+    padding-bottom: 7mm;
+    vertical-align: bottom;
+    background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2040%22%20preserveAspectRatio%3D%22none%22%3E%3Crect%20width%3D%22120%22%20height%3D%221.76%22%20fill%3D%22%23CFD4DC%22%2F%3E%3C%2Fsvg%3E");
+    background-position: left bottom 1mm;
+    background-repeat: no-repeat;
+    background-size: 100% 4mm;
+  }
+
+  @top-center {
+    color: #5a616c;
+    content: string(pfpdf-toc-continuation, first-except);
+    font-size: 7pt;
+    font-weight: 500;
+    padding-bottom: 7mm;
+    vertical-align: bottom;
+    background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2040%22%20preserveAspectRatio%3D%22none%22%3E%3Crect%20width%3D%22120%22%20height%3D%221.76%22%20fill%3D%22%23CFD4DC%22%2F%3E%3C%2Fsvg%3E");
+    background-position: left bottom 1mm;
+    background-repeat: no-repeat;
+    background-size: 100% 4mm;
+  }
+
+  /* Top-right corner bracket (┐): 12mm along the hairline, turning down at the text block's right edge.
+     Its corner steps by one 0.5mm bit, the template's signature shared with the bottom-right bracket. */
+  @top-right {
+    color: #5a616c;
+    content: string(pfpdf-series);
+    font-family: var(--pfpdf-font-code);
+    font-size: 7.5pt;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    padding-bottom: 7mm;
+    text-align: right;
+    vertical-align: bottom;
+    background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2040%22%3E%3Cpath%20d%3D%22M0%200H110V5H0ZM110%205H115V10H110ZM115%2010H120V40H115Z%22%20fill%3D%22%23D50046%22%2F%3E%3C%2Fsvg%3E"), url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2040%22%20preserveAspectRatio%3D%22none%22%3E%3Crect%20width%3D%22120%22%20height%3D%221.76%22%20fill%3D%22%23CFD4DC%22%2F%3E%3C%2Fsvg%3E");
+    background-position: right bottom 1mm, left bottom 1mm;
+    background-repeat: no-repeat;
+    background-size: 12mm 4mm, 100% 4mm;
+  }
+
+  @bottom-left {
+    color: #a60037;
+    content: string(pfpdf-confidential);
+    font-family: var(--pfpdf-font-code);
+    font-size: 7pt;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    padding-top: 6.2mm;
+    text-transform: uppercase;
+    vertical-align: top;
+    background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2040%22%20preserveAspectRatio%3D%22none%22%3E%3Crect%20y%3D%2238.24%22%20width%3D%22120%22%20height%3D%221.76%22%20fill%3D%22%23CFD4DC%22%2F%3E%3C%2Fsvg%3E");
+    background-position: left top;
+    background-repeat: no-repeat;
+    background-size: 100% 4mm;
+  }
+
+  @bottom-center {
+    content: "";
+    background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2040%22%20preserveAspectRatio%3D%22none%22%3E%3Crect%20y%3D%2238.24%22%20width%3D%22120%22%20height%3D%221.76%22%20fill%3D%22%23CFD4DC%22%2F%3E%3C%2Fsvg%3E");
+    background-position: left top;
+    background-repeat: no-repeat;
+    background-size: 100% 4mm;
+  }
+
+  /* Bottom-right corner bracket (┘): the header bracket mirrored, with the same one-bit corner step. */
+  @bottom-right {
+    color: #16181d;
+    content: counter(page, pfpdf-three-digit);
+    font-family: var(--pfpdf-font-code);
+    font-size: 8pt;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.06em;
+    padding-top: 6.4mm;
+    text-align: right;
+    vertical-align: top;
+    background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2040%22%3E%3Cpath%20d%3D%22M0%2035H110V40H0ZM110%2030H115V35H110ZM115%200H120V30H115Z%22%20fill%3D%22%23D50046%22%2F%3E%3C%2Fsvg%3E"), url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2040%22%20preserveAspectRatio%3D%22none%22%3E%3Crect%20y%3D%2238.24%22%20width%3D%22120%22%20height%3D%221.76%22%20fill%3D%22%23CFD4DC%22%2F%3E%3C%2Fsvg%3E");
+    background-position: right top, left top;
+    background-repeat: no-repeat;
+    background-size: 12mm 4mm, 100% 4mm;
+  }
+}
+
+.technical-cover { page: pfpdf-cover; }
+
+@page pfpdf-cover:first {
+  margin: 0;
+  @top-left { content: none; border: 0; background-image: none; }
+  @top-center { content: none; border: 0; background-image: none; }
+  @top-right { content: none; border: 0; background-image: none; }
+  @bottom-left { content: none; border: 0; background-image: none; }
+  @bottom-center { content: none; border: 0; background-image: none; }
+  @bottom-right { content: none; border: 0; background-image: none; }
+}
+
+.technical-content .pfpdf-toc-continuation-reset + section > h1 { margin-top: 0; }
+blockquote, figure, .note, .tip, .warning, .danger, .important, .security { break-inside: avoid; }

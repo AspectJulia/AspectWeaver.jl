@@ -1,0 +1,43 @@
+name: Lean
+on:
+  push:
+    tags: ['v[0-9]+.[0-9]+.[0-9]+']
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  lean:
+    name: Formal model (Lean)
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    defaults:
+      run:
+        working-directory: formal/lean
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install elan
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl --fail --location --retry 3 --output elan.tar.gz \
+            https://github.com/leanprover/elan/releases/download/v4.4.0/elan-x86_64-unknown-linux-gnu.tar.gz
+          echo '0e8250aa2be86c7af929ade68db617af9edc8b9ccf6eaf5ece228250d0d032e2  elan.tar.gz' | sha256sum --check
+          tar -xzf elan.tar.gz
+          ./elan-init -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build the Lean model
+        run: lake build
+      - name: Audit theorem axioms
+        run: lake exe trustcheck
+      - name: Check trust-rule lexer fixtures
+        run: lake exe trustcheck --fixtures TrustCheckFixtures
+      - uses: julia-actions/setup-julia@v3
+        with:
+          version: '1.13.1'
+      - name: Instantiate AspectWeaver
+        working-directory: .
+        run: julia --startup-file=no --project=. -e 'using Pkg; Pkg.instantiate()'
+      - name: Validate Call Around translation
+        working-directory: .
+        run: julia --startup-file=no --project=. formal/translation-validation/run.jl
